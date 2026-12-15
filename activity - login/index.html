@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Login Testing</title>
+        <body>
+            
+        <div class="login-B">
+            <h2>Login</h2>
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="enter username">
+            <br><br>
+            
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="enter password">
+
+            <p id="error"></p>
+            
+            <button id="LoginBtn" onclick="login()">Login</button>
+
+            <p id="attempts">Attempts left: 3</p>
+            <p id="message"></p>
+
+
+        </div>
+
+        </body>
+        <script>
+
+            let correctUsername = "DR Admin";
+            let correctPassword = "12345";
+
+            let attempts = 3;
+
+                function login() {
+
+                    let username = document.getElementById("username").value;
+                    let password = document.getElementById("password").value;
+
+                    let error = document.getElementById("error");
+                    let attemptsText = document.getElementById("attempts");
+                    let message = document.getElementById("message");
+                    let loginBtn = document.getElementById("LoginBtn");
+
+            if (username === correctUsername &&
+                password === correctPassword) {
+
+                error.innerHTML = "";
+                message.innerHTML = "Login successful! Welcome, " + username + ".";
+
+                loginBtn.disabled = true;
+
+            } else {
+
+                attempts--;
+
+                error.innerHTML = "Invalid credentials.";
+                message.innerHTML = "";
+
+                attemptsText.innerHTML = "Attempts left: " + attempts;
+
+                if (attempts === 0) {
+
+                    error.innerHTML = "Maximum attempts reached. Login disabled.";
+                    loginBtn.disabled = true;
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+    </head>
+</html>
